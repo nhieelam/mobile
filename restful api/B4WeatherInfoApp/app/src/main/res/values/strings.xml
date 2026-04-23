@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Thời tiết OpenWeather</string>
+    <string name="toolbar_title">OpenWeatherMap</string>
+    <string name="hint_city">Tên thành phố (ví dụ: Hanoi, Ho Chi Minh City)</string>
+    <string name="btn_fetch_weather">Lấy thời tiết hiện tại</string>
+    <string name="result_label">Kết quả</string>
+    <string name="result_placeholder">Nhập thành phố và nhấn nút để gọi API.</string>
+    <string name="loading_weather">Đang tải…</string>
+    <string name="error_city_required">Vui lòng nhập tên thành phố.</string>
+    <string name="error_no_api_key">Chưa cấu hình API key. Thêm dòng sau vào file local.properties trong thư mục dự án (cùng cấp app/):\nOPENWEATHER_API_KEY=khóa_của_bạn\nLấy khóa miễn phí tại openweathermap.org.</string>
+    <string name="api_key_help">API key: thêm OPENWEATHER_API_KEY vào local.properties. Đơn vị nhiệt độ: °C (metric), ngôn ngữ mô tả: tiếng Việt.</string>
+    <string name="weather_error_io">Lỗi: %1$s</string>
+    <string name="weather_error_json">Lỗi đọc dữ liệu: %1$s</string>
+    <string name="weather_line_city">%1$s (%2$s)</string>
+    <string name="weather_line_temp">Nhiệt độ: %1$s °C</string>
+    <string name="weather_line_feels">Cảm giác như: %1$s °C</string>
+    <string name="weather_line_humidity">Độ ẩm: %1$d%%</string>
+    <string name="weather_line_pressure">Áp suất: %1$d hPa</string>
+    <string name="weather_line_desc">Mô tả: %1$s</string>
+    <string name="weather_line_wind">Gió: %1$s m/s</string>
+    <string name="weather_line_wind_deg">Gió: %1$s m/s, hướng %2$d°</string>
+</resources>

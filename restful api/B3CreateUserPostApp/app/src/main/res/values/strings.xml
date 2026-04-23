@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Tạo user (POST)</string>
+    <string name="toolbar_title">JSONPlaceholder — POST /users</string>
+    <string name="hint_name">Họ tên</string>
+    <string name="hint_username">Tên đăng nhập</string>
+    <string name="hint_email">Email</string>
+    <string name="btn_create_user">Gửi POST — tạo người dùng</string>
+    <string name="error_required">Không được để trống</string>
+    <string name="response_label">Phản hồi từ server</string>
+    <string name="response_placeholder">Điền form và nhấn nút để gửi yêu cầu POST.</string>
+    <string name="response_waiting">Đang gửi…</string>
+    <string name="response_format">HTTP %1$d\n\n%2$s</string>
+    <string name="post_error_io">Lỗi mạng: %1$s</string>
+    <string name="post_error_json">Lỗi tạo / đọc JSON: %1$s</string>
+</resources>

@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Chuyển đổi tiền tệ</string>
+    <string name="toolbar_title">USD → ngoại tệ</string>
+    <string name="hint_amount_usd">Số tiền USD (để trống = 1)</string>
+    <string name="hint_target_currency">Mã tiền đích (3 ký tự, ví dụ VND, EUR)</string>
+    <string name="btn_convert">Lấy tỷ giá &amp; quy đổi</string>
+    <string name="result_label">Kết quả</string>
+    <string name="result_placeholder">Nhập mã tiền và nhấn nút. Dữ liệu từ API (cập nhật theo ngày làm việc).</string>
+    <string name="loading_rates">Đang tải tỷ giá…</string>
+    <string name="error_amount_positive">Số USD phải lớn hơn 0.</string>
+    <string name="error_amount_invalid">Số tiền không hợp lệ.</string>
+    <string name="error_currency_code">Nhập đúng mã ISO 4217 (3 chữ cái).</string>
+    <string name="error_unknown_currency">Không có mã %1$s trong bảng tỷ giá. Thử EUR, GBP, JPY, VND…</string>
+    <string name="convert_error_io">Lỗi mạng hoặc máy chủ: %1$s</string>
+    <string name="convert_error_json">Lỗi đọc dữ liệu: %1$s</string>
+    <string name="out_line_rate">1 USD = %2$s %1$s</string>
+    <string name="out_line_amount">%1$s USD = %3$s %2$s</string>
+    <string name="out_line_update">Cập nhật (UTC): %1$s</string>
+    <string name="api_note">Nguồn: open.er-api.com (GET /v6/latest/USD). Cần Internet.</string>
+</resources>

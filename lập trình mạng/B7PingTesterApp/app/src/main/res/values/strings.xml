@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Đo trễ mạng (B7)</string>
+    <string name="intro">Đo thời gian phản hồi tới host: HTTP(S) (GET + TLS) hoặc TCP nối cổng 443, hoặc thử lệnh ping hệ thống (một số máy bị hạn chế).</string>
+    <string name="hint_host">Host hoặc URL</string>
+    <string name="default_host">google.com</string>
+    <string name="label_method">Cách đo</string>
+    <string name="method_http">HTTP(S) – RTT (GET https://…)</string>
+    <string name="method_tcp">TCP – thời gian bắt tay (cổng 443)</string>
+    <string name="method_icmp">Lệnh ping hệ thống (một lần)</string>
+    <string name="btn_run">Đo (4 lần với HTTP/TCP, 1 lần với ping)</string>
+    <string name="label_result">Kết quả</string>
+    <string name="toast_host_empty">Nhập tên host (vd: google.com)</string>
+    <string name="toast_failed">Đo thất bại. Kiểm tra mạng hoặc thử cách đo khác.</string>
+    <string name="result_error">Lỗi: %1$s</string>
+    <string name="result_icmp_ok">ICMP (ping) → %1$s\nKhoảng %2$d ms (số từ dòng time=, hoặc tổng thời gian chạy lệnh)</string>
+    <string name="result_icmp_fail">Không chạy được lệnh ping trên thiết bị này, hoặc không đọc được thời gian.\nHãy dùng “HTTP(S)” hoặc “TCP :443”.</string>
+</resources>

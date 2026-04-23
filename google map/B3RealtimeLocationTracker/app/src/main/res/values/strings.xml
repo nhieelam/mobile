@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">B3 Theo dõi vị trí thời gian thực</string>
+    <string name="map_loading">Đang tải bản đồ…</string>
+    <string name="location_permission_rationale">Cần quyền vị trí để cập nhật vị trí liên tục trên bản đồ.</string>
+    <string name="location_permission_denied">Đã từ chối quyền vị trí — không thể theo dõi.</string>
+    <string name="tracking_started">Đang nhận cập nhật vị trí theo thời gian thực…</string>
+    <string name="marker_title">Vị trí hiện tại</string>
+    <string name="status_live">Vĩ độ %1$.6f · Kinh độ %2$.6f · %3$d điểm · sai số ~%4$.0f m</string>
+    <string name="maps_api_key_missing">Thiếu MAPS_API_KEY: thêm dòng MAPS_API_KEY=… trong file local.properties (Google Cloud → Maps SDK for Android).</string>
+</resources>

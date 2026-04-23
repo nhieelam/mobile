@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Đếm Thread</string>
+    <string name="counter_hint">Nhấn Start để bắt đầu</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="done">Hoàn thành!</string>
+    <string name="stopped">Đã dừng</string>
+</resources>

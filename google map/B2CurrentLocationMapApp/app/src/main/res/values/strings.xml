@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">B2 Vị trí trên bản đồ</string>
+    <string name="map_loading">Đang tải bản đồ…</string>
+    <string name="location_permission_rationale">Cần quyền vị trí để hiển thị vị trí hiện tại trên bản đồ.</string>
+    <string name="location_permission_denied">Đã từ chối quyền vị trí — không thể đặt marker tại vị trí thiết bị.</string>
+    <string name="getting_location">Đang lấy vị trí…</string>
+    <string name="location_unavailable">Không lấy được vị trí. Bật GPS và thử lại.</string>
+    <string name="location_shown">Đã đánh dấu vị trí hiện tại trên bản đồ.</string>
+    <string name="marker_current_title">Vị trí hiện tại</string>
+    <string name="maps_api_key_missing">Thiếu MAPS_API_KEY: thêm dòng MAPS_API_KEY=… trong file local.properties (Google Cloud Console → Maps SDK for Android).</string>
+</resources>

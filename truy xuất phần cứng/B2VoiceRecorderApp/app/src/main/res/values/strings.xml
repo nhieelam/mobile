@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">B2 — Ghi âm &amp; phát lại</string>
+    <string name="assignment_title">Bài 2: Ghi âm giọng nói và phát lại</string>
+    <string name="start_recording">Bắt đầu ghi</string>
+    <string name="stop_recording">Dừng ghi</string>
+    <string name="play_recording">Phát lại</string>
+    <string name="stop_playing">Dừng phát</string>
+    <string name="status_ready">Sẵn sàng</string>
+    <string name="status_recording">Đang ghi…</string>
+    <string name="status_playing">Đang phát…</string>
+    <string name="record_permission_required">Cần quyền ghi âm (micro) để ghi lại</string>
+    <string name="error_start_record">Không bắt đầu ghi được: %1$s</string>
+    <string name="error_storage">Không tạo được tệp ghi</string>
+    <string name="playback_error">Không phát lại được</string>
+    <string name="record_saved">Đã lưu: %1$s</string>
+</resources>

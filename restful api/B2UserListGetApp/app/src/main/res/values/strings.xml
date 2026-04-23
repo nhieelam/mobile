@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Danh sách user (GET)</string>
+    <string name="toolbar_title">JSONPlaceholder — /users</string>
+    <string name="users_hint">Nhấn «Tải danh sách» hoặc chờ tải tự động.</string>
+    <string name="loading_users">Đang tải…</string>
+    <string name="load_users">Tải danh sách</string>
+    <string name="load_error">Lỗi mạng hoặc máy chủ: %1$s</string>
+    <string name="parse_error">Lỗi đọc JSON: %1$s</string>
+    <string name="user_line_email">   %1$s</string>
+    <string name="user_line_contact">   %1$s · %2$s</string>
+</resources>

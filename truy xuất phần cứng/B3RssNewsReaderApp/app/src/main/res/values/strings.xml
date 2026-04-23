@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">B3 — Đọc tin RSS</string>
+    <string name="assignment_title">Bài 3: Hiển thị tin tức từ RSS Feed lên ứng dụng</string>
+    <string name="load_rss">Tải lại RSS</string>
+    <string name="feed_url_hint">Nguồn đang dùng:</string>
+    <string name="feed_url_value">%1$s</string>
+    <string name="load_error">Không tải hoặc phân tích được RSS. Hãy kiểm tra mạng.</string>
+    <string name="load_empty">Nguồn không trả về bài nào.</string>
+    <string name="open_link_error">Không mở được liên kết bài.</string>
+</resources>

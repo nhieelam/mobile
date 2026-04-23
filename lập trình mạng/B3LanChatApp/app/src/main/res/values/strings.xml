@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">LAN Chat (B3)</string>
+    <string name="main_title">Trò chuyện qua WiFi / LAN</string>
+    <string name="main_subtitle">Cùng mạng: một máy làm Máy chủ, máy còn lại kết nối bằng IP.</string>
+    <string name="mode_server">Máy chủ (lắng nghe)</string>
+    <string name="mode_client">Máy khách (kết nối)</string>
+    <string name="connect">Kết nối</string>
+    <string name="send">Gửi</string>
+    <string name="hint_server_ip">IP máy chủ (vd: 192.168.1.5)</string>
+    <string name="hint_message">Nhập tin nhắn</string>
+    <string name="status_server_starting">Đang mở cổng…</string>
+    <string name="status_server_listening">Lắng nghe: %1$s — Cổng %2$d\nGửi IP này cho máy khách.</string>
+    <string name="status_server_connected">Đã nối — %1$s — Cổng %2$d</string>
+    <string name="status_client_enter_ip">Nhập IP máy chủ rồi bấm Kết nối (cùng WiFi / LAN).</string>
+    <string name="status_connecting">Đang kết nối…</string>
+    <string name="status_connected">Đã kết nối</string>
+    <string name="status_disconnected">Mất kết nối. Có thể thử lại.</string>
+    <string name="status_peer_left">Đối phương đã ngắt.</string>
+    <string name="error_server">Lỗi máy chủ: %1$s</string>
+    <string name="error_connect">Không kết nối được: %1$s</string>
+    <string name="toast_ip_required">Nhập địa chỉ IP máy chủ</string>
+    <string name="label_self">Tôi:</string>
+    <string name="label_peer">Bạn:</string>
+</resources>

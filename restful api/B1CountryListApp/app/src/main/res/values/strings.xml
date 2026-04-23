@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Danh sách quốc gia</string>
+    <string name="toolbar_title">REST Countries</string>
+    <string name="refresh_countries">Tải lại</string>
+    <string name="no_network">Không có kết nối mạng. Hãy bật Wi‑Fi hoặc dữ liệu di động.</string>
+    <string name="load_error_io">Không tải được dữ liệu: %1$s</string>
+    <string name="load_error_parse">Lỗi phân tích JSON: %1$s</string>
+    <string name="no_capital">—</string>
+    <string name="country_detail_line">%1$s · %2$s</string>
+    <string name="population_label">Dân số: %1$s</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">B1 Canvas Animation</string>
+    <string name="exercise_title">Bài 1: Hình động trên Canvas (Canvas + Paint)</string>
+    <string name="canvas_content_description">Vùng vẽ animation hình tròn di chuyển theo thời gian</string>
+</resources>

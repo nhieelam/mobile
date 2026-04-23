@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Đo tốc độ mạng (B5)</string>
+    <string name="intro">Đo tốc độ bằng yêu cầu HTTP: tải 1 MB từ Cloudflare, gửi 256 KB lên httpbin (cần Internet).</string>
+    <string name="btn_test_download">Đo tốc độ tải (GET ~1 MB)</string>
+    <string name="btn_test_upload">Đo tốc độ gửi (POST 256 KB)</string>
+    <string name="label_download">Kết quả tải (download)</string>
+    <string name="label_upload">Kết quả gửi (upload)</string>
+    <string name="result_placeholder">Chưa đo</string>
+    <string name="result_download">%1$s\n%2$d byte · %3$d ms</string>
+    <string name="result_upload">%1$s\n%2$d byte · %3$d ms</string>
+    <string name="result_error">Lỗi: %1$s</string>
+    <string name="toast_test_failed">Kiểm tra mạng hoặc thử lại.</string>
+</resources>

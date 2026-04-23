@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">JSON &amp; Recycler (B4)</string>
+    <string name="screen_subtitle">Nguồn: JSONPlaceholder — Danh sách users (GET JSON, RecyclerView)</string>
+    <string name="load_data">Tải dữ liệu API</string>
+    <string name="load_error">Không tải được dữ liệu. Hãy kiểm tra kết nối mạng.</string>
+    <string name="toast_user_detail">Email: %1$s\nSố điện thoại: %2$s\nWebsite: %3$s</string>
+    <string name="user_id_label">ID: %1$d</string>
+    <string name="user_extra_line">%1$s · %2$s</string>
+</resources>
