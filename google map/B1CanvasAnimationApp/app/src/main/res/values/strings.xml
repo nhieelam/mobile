@@ -1,5 +1,9 @@
 <resources>
-    <string name="app_name">B1 Canvas Animation</string>
-    <string name="exercise_title">Bài 1: Hình động trên Canvas (Canvas + Paint)</string>
-    <string name="canvas_content_description">Vùng vẽ animation hình tròn di chuyển theo thời gian</string>
+    <string name="app_name">B1 Vẽ tự do</string>
+    <string name="exercise_title">Bài 1: Vẽ tự do bằng ngón tay</string>
+    <string name="canvas_content_description">Vùng vẽ — chạm và kéo để vẽ</string>
+    <string name="btn_clear">Xoá tất cả</string>
+    <string name="stroke_small">Nét nhỏ</string>
+    <string name="stroke_medium">Nét vừa</string>
+    <string name="stroke_large">Nét lớn</string>
 </resources>

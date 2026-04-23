@@ -2,11 +2,13 @@ package com.example.intent;
 
 import android.Manifest;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
-import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -20,39 +22,44 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.button.MaterialButton;
+
 import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
+/**
+ * Mở camera, chụp ảnh, lưu vào bộ nhớ ứng dụng (Pictures), hiển thị và thông báo kết quả.
+ */
 public class MainActivity extends AppCompatActivity {
 
     private ImageView imagePreview;
-    private Button btnCapture;
+    private TextView statusText;
+    private MaterialButton btnCapture;
     private Uri photoUri;
     private File currentPhotoFile;
 
     private final ActivityResultLauncher<String> requestCameraPermission =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
-                if (isGranted) {
+                if (Boolean.TRUE.equals(isGranted)) {
                     openCamera();
                 } else {
+                    setStatusError(getString(R.string.camera_permission_required));
                     Toast.makeText(this, R.string.camera_permission_required, Toast.LENGTH_LONG).show();
                 }
             });
 
     private final ActivityResultLauncher<Uri> takePicture =
             registerForActivityResult(new ActivityResultContracts.TakePicture(), success -> {
-                if (Boolean.TRUE.equals(success) && currentPhotoFile != null && currentPhotoFile.exists()) {
-                    imagePreview.setImageURI(photoUri);
-                    Toast.makeText(
-                            this,
-                            getString(R.string.saved_to, currentPhotoFile.getAbsolutePath()),
-                            Toast.LENGTH_LONG
-                    ).show();
+                if (Boolean.TRUE.equals(success)
+                        && currentPhotoFile != null
+                        && currentPhotoFile.isFile()
+                        && currentPhotoFile.length() > 0L) {
+                    onPhotoSavedOk();
                 } else {
-                    Toast.makeText(this, R.string.capture_cancelled, Toast.LENGTH_SHORT).show();
+                    onPhotoFailed(Boolean.TRUE.equals(success));
                 }
             });
 
@@ -68,6 +75,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         imagePreview = findViewById(R.id.image_preview);
+        statusText = findViewById(R.id.statusText);
         btnCapture = findViewById(R.id.btn_capture);
         btnCapture.setOnClickListener(v -> ensureCameraAndOpen());
     }
@@ -85,6 +93,7 @@ public class MainActivity extends AppCompatActivity {
         try {
             currentPhotoFile = createImageFile();
         } catch (IOException e) {
+            setStatusError(getString(R.string.error_creating_file));
             Toast.makeText(this, R.string.error_creating_file, Toast.LENGTH_LONG).show();
             return;
         }
@@ -94,6 +103,50 @@ public class MainActivity extends AppCompatActivity {
                 currentPhotoFile
         );
         takePicture.launch(photoUri);
+    }
+
+    private void onPhotoSavedOk() {
+        // Hiển thị ảnh ngay
+        imagePreview.setImageURI(null);
+        imagePreview.setImageURI(photoUri);
+
+        String path = currentPhotoFile.getAbsolutePath();
+        setStatusSuccess(getString(R.string.saved_to, path));
+
+        // Để album / trình xem ảnh có thể thấy tệp (một số máy cần quét lại)
+        MediaScannerConnection.scanFile(
+                this,
+                new String[]{path},
+                new String[]{"image/jpeg"},
+                null
+        );
+
+        Toast.makeText(this, R.string.save_success, Toast.LENGTH_SHORT).show();
+    }
+
+    private void onPhotoFailed(boolean cameraReportedSuccess) {
+        if (cameraReportedSuccess) {
+            setStatusError(getString(R.string.save_error_empty));
+            Toast.makeText(this, R.string.save_error_empty, Toast.LENGTH_LONG).show();
+        } else {
+            setStatusNeutral(getString(R.string.capture_cancelled));
+            Toast.makeText(this, R.string.capture_cancelled, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void setStatusSuccess(String detail) {
+        statusText.setTextColor(Color.parseColor("#1B5E20"));
+        statusText.setText(getString(R.string.save_success) + "\n" + detail);
+    }
+
+    private void setStatusError(String msg) {
+        statusText.setTextColor(Color.parseColor("#B71C1C"));
+        statusText.setText(msg);
+    }
+
+    private void setStatusNeutral(String msg) {
+        statusText.setTextColor(Color.parseColor("#555555"));
+        statusText.setText(msg);
     }
 
     @NonNull

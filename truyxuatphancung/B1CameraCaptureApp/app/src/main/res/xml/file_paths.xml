@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Must match getExternalFilesDir(Environment.DIRECTORY_PICTURES) -->
+<paths>
+    <external-files-path
+        name="captured_photos"
+        path="Pictures" />
+</paths>

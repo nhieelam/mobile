@@ -1,9 +1,12 @@
 <resources>
-    <string name="app_name">B1 — Chụp ảnh &amp; lưu bộ nhớ</string>
+    <string name="app_name">B1 Chụp ảnh &amp; lưu bộ nhớ</string>
     <string name="assignment_title">Bài 1: Chụp ảnh bằng camera và lưu vào bộ nhớ</string>
+    <string name="status_hint">Nhấn Chụp ảnh để mở camera.</string>
     <string name="capture_photo">Chụp ảnh</string>
-    <string name="preview_content_description">Xem trước ảnh vừa chụp</string>
+    <string name="preview_content_description">Ảnh vừa chụp</string>
     <string name="saved_to">Đã lưu: %1$s</string>
+    <string name="save_success">Đã lưu ảnh thành công.</string>
+    <string name="save_error_empty">Tệp ảnh trống hoặc chưa ghi xong.</string>
     <string name="capture_cancelled">Đã hủy chụp ảnh</string>
     <string name="camera_permission_required">Cần quyền camera để chụp ảnh</string>
     <string name="error_creating_file">Không tạo được tệp ảnh</string>
