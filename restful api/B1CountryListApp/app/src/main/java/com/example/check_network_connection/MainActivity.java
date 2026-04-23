@@ -39,8 +39,14 @@ import java.util.concurrent.Executors;
 
 public class MainActivity extends AppCompatActivity {
 
+    /** REST Countries v3.1 — chỉ lấy các trường cần để giảm dung lượng */
     private static final String COUNTRIES_URL =
             "https://restcountries.com/v3.1/all?fields=name,capital,region,population";
+
+    /** Một số máy chủ / CDN từ chối request không có User-Agent giống trình duyệt. */
+    private static final String HTTP_USER_AGENT =
+            "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) "
+                    + "Chrome/120.0.0.0 Mobile Safari/537.36 B1CountryList/1.0";
 
     private ProgressBar progressBar;
     private TextView statusText;
@@ -82,35 +88,38 @@ public class MainActivity extends AppCompatActivity {
         progressBar.setVisibility(View.VISIBLE);
 
         executor.execute(() -> {
-            final String error;
-            final List<Country> countries;
+            String error = null;
+            List<Country> countries = null;
             if (!hasNetworkConnection()) {
                 error = getString(R.string.no_network);
-                countries = null;
             } else {
                 try {
                     String json = downloadJson(COUNTRIES_URL);
                     countries = parseCountries(json);
-                    error = null;
                 } catch (IOException e) {
-                    countries = null;
                     error = getString(R.string.load_error_io, messageOrClass(e));
                 } catch (JSONException e) {
-                    countries = null;
                     error = getString(R.string.load_error_parse, messageOrClass(e));
                 }
             }
 
+            final String resultError = error;
+            final List<Country> resultCountries = countries;
             runOnUiThread(() -> {
                 progressBar.setVisibility(View.GONE);
-                if (error != null) {
-                    statusText.setText(error);
+                if (resultError != null) {
+                    statusText.setText(resultError);
                     statusText.setVisibility(View.VISIBLE);
                     countryList.setVisibility(View.INVISIBLE);
+                } else if (resultCountries == null || resultCountries.isEmpty()) {
+                    statusText.setText(R.string.load_empty);
+                    statusText.setVisibility(View.VISIBLE);
+                    countryList.setVisibility(View.INVISIBLE);
+                    adapter.setItems(resultCountries);
                 } else {
                     statusText.setVisibility(View.GONE);
                     countryList.setVisibility(View.VISIBLE);
-                    adapter.setItems(countries);
+                    adapter.setItems(resultCountries);
                 }
             });
         });
@@ -125,12 +134,20 @@ public class MainActivity extends AppCompatActivity {
         List<Country> list = new ArrayList<>();
         JSONArray arr = new JSONArray(json);
         for (int i = 0; i < arr.length(); i++) {
-            JSONObject o = arr.getJSONObject(i);
-            String common = o.getJSONObject("name").getString("common");
-            String capital = formatCapitals(o.optJSONArray("capital"));
-            String region = o.optString("region", "—");
-            long population = o.optLong("population", 0L);
-            list.add(new Country(common, capital, region, population));
+            try {
+                JSONObject o = arr.getJSONObject(i);
+                JSONObject nameObj = o.optJSONObject("name");
+                String common = nameObj != null ? nameObj.optString("common", "") : "";
+                if (common.isEmpty()) {
+                    continue;
+                }
+                String capital = formatCapitals(o.optJSONArray("capital"));
+                String region = o.optString("region", "—");
+                long population = o.optLong("population", 0L);
+                list.add(new Country(common, capital, region, population));
+            } catch (Exception ignored) {
+                // bỏ qua một bản ghi lỗi, không làm hỏng cả danh sách
+            }
         }
         Collections.sort(list, (a, b) -> a.getName().compareToIgnoreCase(b.getName()));
         return list;
@@ -164,6 +181,8 @@ public class MainActivity extends AppCompatActivity {
             conn.setReadTimeout(20_000);
             conn.setRequestMethod("GET");
             conn.setRequestProperty("Accept", "application/json");
+            conn.setRequestProperty("User-Agent", HTTP_USER_AGENT);
+            conn.setRequestProperty("Accept-Language", "en-US,en;q=0.9,vi;q=0.8");
 
             int code = conn.getResponseCode();
             if (code < 200 || code >= 300) {

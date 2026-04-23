@@ -4,7 +4,10 @@
     <string name="load_rss">Tải lại RSS</string>
     <string name="feed_url_hint">Nguồn đang dùng:</string>
     <string name="feed_url_value">%1$s</string>
+    <string name="status_loading">Đang tải tin…</string>
+    <string name="status_loaded">Đã tải %1$d bài — chạm để mở link</string>
     <string name="load_error">Không tải hoặc phân tích được RSS. Hãy kiểm tra mạng.</string>
-    <string name="load_empty">Nguồn không trả về bài nào.</string>
+    <string name="load_error_detail">Lỗi: %1$s</string>
+    <string name="load_empty">Nguồn không trả về bài nào (có thể bị chặn hoặc không phải XML).</string>
     <string name="open_link_error">Không mở được liên kết bài.</string>
 </resources>
