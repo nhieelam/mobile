@@ -31,9 +31,16 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+/**
+ * Bài tập 2: GET https://jsonplaceholder.typicode.com/users — hiển thị danh sách trong TextView.
+ */
 public class MainActivity extends AppCompatActivity {
 
     private static final String USERS_URL = "https://jsonplaceholder.typicode.com/users";
+
+    private static final String HTTP_USER_AGENT =
+            "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) "
+                    + "Chrome/120.0.0.0 Mobile Safari/537.36 B2UserListGet/1.0";
 
     private TextView tvUsers;
     private ProgressBar progressLoad;
@@ -70,21 +77,22 @@ public class MainActivity extends AppCompatActivity {
         scrollUsers.setVisibility(View.INVISIBLE);
 
         executor.execute(() -> {
-            final String text;
+            String resultText;
             try {
                 String json = httpGet(USERS_URL);
                 List<User> users = parseUsers(json);
-                text = formatUserList(users);
+                resultText = formatUserList(users);
             } catch (IOException e) {
-                text = getString(R.string.load_error, messageOrClass(e));
+                resultText = getString(R.string.load_error, messageOrClass(e));
             } catch (JSONException e) {
-                text = getString(R.string.parse_error, messageOrClass(e));
+                resultText = getString(R.string.parse_error, messageOrClass(e));
             }
 
+            final String toShow = resultText;
             runOnUiThread(() -> {
                 progressLoad.setVisibility(View.GONE);
                 scrollUsers.setVisibility(View.VISIBLE);
-                tvUsers.setText(text);
+                tvUsers.setText(toShow);
             });
         });
     }
@@ -99,18 +107,24 @@ public class MainActivity extends AppCompatActivity {
         JSONArray arr = new JSONArray(json);
         for (int i = 0; i < arr.length(); i++) {
             JSONObject o = arr.getJSONObject(i);
-            list.add(new User(
-                    o.getInt("id"),
-                    o.getString("name"),
-                    o.getString("email"),
-                    o.getString("phone"),
-                    o.getString("website")
-            ));
+            try {
+                int id = o.optInt("id", -1);
+                String name = o.optString("name", "");
+                String email = o.optString("email", "");
+                String phone = o.optString("phone", "");
+                String website = o.optString("website", "");
+                list.add(new User(id, name, email, phone, website));
+            } catch (Exception ignored) {
+                // bỏ qua phần tử lỗi
+            }
         }
         return list;
     }
 
     private String formatUserList(List<User> users) {
+        if (users.isEmpty()) {
+            return getString(R.string.list_empty);
+        }
         StringBuilder sb = new StringBuilder();
         for (User u : users) {
             sb.append(u.getId()).append(". ").append(u.getName()).append('\n');
@@ -130,6 +144,7 @@ public class MainActivity extends AppCompatActivity {
             conn.setReadTimeout(20_000);
             conn.setRequestMethod("GET");
             conn.setRequestProperty("Accept", "application/json");
+            conn.setRequestProperty("User-Agent", HTTP_USER_AGENT);
 
             int code = conn.getResponseCode();
             if (code < 200 || code >= 300) {
